@@ -28,18 +28,34 @@
         const deleteButton = document.querySelector("#deletebtn");
 
         addButton.addEventListener("click", () => {
-            const task = todoInput.value;
-            if (task === "") {
+            const text = todoInput.value;
+            if (text === "") {
                 return;
             }
-            const item = document.createElement("li");
-            item.className = "flex items-center justify-between bg-gray-50 rounded px-3 py-2";
-            const span = document.createElement("span");
-            span.textContent = task;
-            item.appendChild(span);
-            todoList.appendChild(item);
-            todoInput.value = "";
+            
+        const item = document.createElement("li");
+        item.className = "flex items-center justify-between bg-gray-50 rounded px-3 py-2";
+
+        const span = document.createElement("span"); 
+        span.textContent = text;
+
+        const doneBtn = document.createElement("button");
+        doneBtn.textContent = "完了";  
+        doneBtn.className = "bg-green-500 text-sm hover:bg-green-600";
+        doneBtn.addEventListener("click", () => {
+            span.classList.toggle("line-through");
+            span.classList.toggle("text-gray-400");
         });
+
+        item.appendChild(span);
+        item.appendChild(doneBtn);
+        todoList.appendChild(item);
+
+        todoInput.value = "";
+    
+        });
+    
+
     </script>
 </body>
 </html>
