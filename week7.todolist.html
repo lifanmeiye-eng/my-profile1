@@ -14,7 +14,7 @@
 
         <div class="flex gap-2 mb-6">
             <input id="todoinput" type="text" placeholder="タスクを入力"
-                class="flex-1 border boder-gray-300 rounded px-3 py-2">
+                class="flex-1 border border-gray-300 rounded px-3 py-2">
                 <button id="addbtn" class="bg-blue-600 text-white font-bold px-4 py-2 rounded hover:bg-blue-700 transition">追加</button>
 
         </div>
@@ -25,16 +25,21 @@
         const addButton = document.querySelector("#addbtn");
         const todoInput = document.querySelector("#todoinput");
         const todoList = document.querySelector("#todoList");
+        const deleteButton = document.querySelector("#deletebtn");
 
         addButton.addEventListener("click", () => {
             const task = todoInput.value;
-            if (text==="") {
-            return;
-        }
-        const item = document.createElement("li");
-        itme.className = "flex items-center justify-between bg-gray-50 rounded px-3 py-2";
-        const span = document.createElement("span");
-        span.textContent = text;
+            if (task === "") {
+                return;
+            }
+            const item = document.createElement("li");
+            item.className = "flex items-center justify-between bg-gray-50 rounded px-3 py-2";
+            const span = document.createElement("span");
+            span.textContent = task;
+            item.appendChild(span);
+            todoList.appendChild(item);
+            todoInput.value = "";
+        });
     </script>
 </body>
 </html>
